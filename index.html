@@ -2,35 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Your App Title</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Pickleball Coaching • Mirage Cove</title>
   <style>
-    * {
+    html, body {
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #ffffff;
+      background-color: #0f172a;
     }
     iframe {
-      position: fixed;
-      top: 0;
-      left: 0;
+      display: block;
       width: 100%;
-      height: 100dvh; /* Ensures proper height on mobile browsers */
+      height: 100%;
       border: none;
     }
   </style>
 </head>
 <body>
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycbz6W_nKDrK9sU-L-WbK8SJjv9_7ha_u4EAYafPfjy1hg37tRqe64EqF8DkZc289EZA4JA/exec" 
-    allow="clipboard-write"
-    title="Web App">
-  </iframe>
+  <iframe id="app-frame" allow="clipboard-write"></iframe>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6W_nKDrK9sU-L-WbK8SJjv9_7ha_u4EAYafPfjy1hg37tRqe64EqF8DkZc289EZA4JA/exec";
+    const queryString = window.location.search; // Passes ?code=XXXXXX or ?coach=1 through
+    document.getElementById("app-frame").src = APPS_SCRIPT_URL + queryString;
+  </script>
 </body>
 </html>
