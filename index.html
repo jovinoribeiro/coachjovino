@@ -44,7 +44,7 @@
     const frame = document.getElementById('appFrame');
     const params = new URLSearchParams(window.location.search);
     params.set('parentUrl', window.location.origin + window.location.pathname);
-    frame.src = 'YOUR_APPS_SCRIPT_EXEC_URL?' + params.toString();
+    frame.src = 'https://script.google.com/macros/s/AKfycbw8830M_sAhpH9CHbruWgtTPNKLKehSqmC6Yyd_UoniKN8dcGC0ZKBNC8jX9Mf-KQJWKA/exec?' + params.toString();
 
     // Register Service Worker for PWA installability
     if ('serviceWorker' in navigator) {
