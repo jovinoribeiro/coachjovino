@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>Pickleball Coaching • Mirage Cove</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Jovino Pickleball Coaching</title>
+
+  <!-- PWA Manifest & Theme Colors -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- iOS Safari Standalone App Settings -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jovino PB" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
   <style>
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
       background-color: #0f172a;
+      overflow: hidden;
+      /* Respect iPhone notch / Dynamic Island safe area */
+      padding-top: env(safe-area-inset-top);
+      box-sizing: border-box;
     }
     iframe {
-      display: block;
+      border: none;
       width: 100%;
       height: 100%;
-      border: none;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <iframe id="app-frame" allow="clipboard-write"></iframe>
+  <!-- Keep your existing iframe + parentUrl script here -->
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbw8830M_sAhpH9CHbruWgtTPNKLKehSqmC6Yyd_UoniKN8dcGC0ZKBNC8jX9Mf-KQJWKA/exec"></iframe>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8830M_sAhpH9CHbruWgtTPNKLKehSqmC6Yyd_UoniKN8dcGC0ZKBNC8jX9Mf-KQJWKA/exec";
-    const queryString = window.location.search; // Passes ?code=XXXXXX or ?coach=1 through
-    document.getElementById("app-frame").src = APPS_SCRIPT_URL + queryString;
+    // Pass parentUrl query params to your Apps Script iframe (keep your existing logic)
+    const frame = document.getElementById('appFrame');
+    const params = new URLSearchParams(window.location.search);
+    params.set('parentUrl', window.location.origin + window.location.pathname);
+    frame.src = 'YOUR_APPS_SCRIPT_EXEC_URL?' + params.toString();
+
+    // Register Service Worker for PWA installability
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.log('SW registration skipped:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
