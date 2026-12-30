@@ -37,7 +37,11 @@
 </head>
 <body>
   <!-- Keep your existing iframe + parentUrl script here -->
-  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbw8830M_sAhpH9CHbruWgtTPNKLKehSqmC6Yyd_UoniKN8dcGC0ZKBNC8jX9Mf-KQJWKA/exec"></iframe>
+  <iframe 
+    id="appFrame" 
+    src="https://script.google.com/macros/s/AKfycbw8830M_sAhpH9CHbruWgtTPNKLKehSqmC6Yyd_UoniKN8dcGC0ZKBNC8jX9Mf-KQJWKA/exec"
+    allow="clipboard-write; web-share"
+  ></iframe>
 
   <script>
     // Pass parentUrl query params to your Apps Script iframe (keep your existing logic)
