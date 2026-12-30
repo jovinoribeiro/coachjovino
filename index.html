@@ -43,6 +43,15 @@
     allow="clipboard-write; web-share"
   ></iframe>
 
+  <!-- Subtle Install Prompt Banner (Hidden once installed) -->
+<div id="installBanner" style="display:none; position:fixed; bottom:12px; left:12px; right:12px; background:#1e293b; color:#f8fafc; border:1px solid #10b981; border-radius:12px; padding:12px 14px; font-family:system-ui,sans-serif; font-size:14px; box-shadow:0 8px 24px rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:space-between; gap:10px;">
+  <div id="installText" style="line-height:1.35;"></div>
+  <div style="display:flex; gap:8px; flex-shrink:0;">
+    <button id="installBtn" style="display:none; background:#10b981; color:#0f172a; font-weight:700; border:none; border-radius:8px; padding:8px 12px; cursor:pointer;">Install</button>
+    <button id="dismissInstallBtn" style="background:transparent; color:#94a3b8; border:1px solid #475569; border-radius:8px; padding:8px 10px; cursor:pointer;">✕</button>
+  </div>
+</div>
+
   <script>
     // Pass parentUrl query params to your Apps Script iframe (keep your existing logic)
     const frame = document.getElementById('appFrame');
@@ -59,5 +68,49 @@
       });
     }
   </script>
+
+  <script>
+  (function () {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isDismissed = localStorage.getItem('pb_install_dismissed') === '1';
+    if (isStandalone || isDismissed) return;
+
+    const banner = document.getElementById('installBanner');
+    const textEl = document.getElementById('installText');
+    const installBtn = document.getElementById('installBtn');
+    const dismissBtn = document.getElementById('dismissInstallBtn');
+    let deferredPrompt = null;
+
+    // Android Chrome / Edge / Samsung Internet native prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      textEl.innerHTML = '<strong>Save as an App</strong><br><span style="color:#cbd5e1;font-size:12px;">Add to your home screen for 1-tap access.</span>';
+      installBtn.style.display = 'inline-block';
+      banner.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      banner.style.display = 'none';
+    });
+
+    // iPhone / iPad Safari detection
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS) {
+      textEl.innerHTML = '<strong>Save as an App:</strong> Tap <strong>Share</strong> (square with ↑) then <strong>Add to Home Screen</strong>.';
+      banner.style.display = 'flex';
+    }
+
+    dismissBtn.addEventListener('click', () => {
+      localStorage.setItem('pb_install_dismissed', '1');
+      banner.style.display = 'none';
+    });
+  })();
+</script>
+  
 </body>
 </html>
